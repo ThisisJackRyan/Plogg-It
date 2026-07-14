@@ -9,7 +9,7 @@
 - [About](#about)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
-- [Mobile (Android)](#mobile-android)
+- [Mobile (iOS & Android)](#mobile-ios--android)
 - [Database & Auth](#database--auth)
 - [Developer Tools](#developer-tools)
 - [Getting Started](#getting-started)
@@ -18,7 +18,7 @@
 
 ## About
 
-Plogg Club is a community-driven map application that lets users drop pins on a map to report trash hotspots in their area and mark them as cleaned up. It is built as a Next.js web app with a companion Android app powered by Capacitor, making the same web experience available as a native mobile application.
+Plogg Club is a community-driven map application that lets users drop pins on a map to report trash hotspots in their area and mark them as cleaned up. It is built as a Next.js web app with companion iOS and Android apps powered by Capacitor, making the same web experience available as a native mobile application.
 
 ---
 
@@ -28,7 +28,7 @@ Plogg Club is a community-driven map application that lets users drop pins on a 
 - **Styling:** Tailwind CSS v4
 - **Database & Storage:** Supabase (PostgreSQL + file storage)
 - **Authentication:** Clerk, integrated with Supabase via Third-Party Auth
-- **Mobile:** Capacitor wrapping the web app for Android (package ID `club.plogg.app`)
+- **Mobile:** Capacitor wrapping the web app for iOS and Android (app ID `club.plogg.app`)
 - **Language:** TypeScript throughout
 - **Package Manager:** npm with workspaces (Node >= 20)
 
@@ -41,6 +41,8 @@ Plogg Club is a community-driven map application that lets users drop pins on a 
 ├── packages/             # Shared npm workspace packages
 ├── supabase/
 │   └── migrations/       # Supabase SQL migrations
+├── ios/                  # Capacitor iOS project (Xcode + Swift Package Manager)
+│   └── App/              # iOS app target, assets, and Info.plist
 ├── android/              # Capacitor Android project
 │   └── app/src/main/     # Android source, assets, and resources
 ├── scripts/              # Developer utility scripts (Playwright, etc.)
@@ -51,11 +53,12 @@ The Next.js app lives at the repository root. Shared code is organized under `pa
 
 ---
 
-## Mobile (Android)
+## Mobile (iOS & Android)
 
-The Android app is a Capacitor shell around the Next.js web app. The application ID is `club.plogg.app` and it targets a modern Android SDK. Splash screens are provided for all screen densities and both light and dark modes.
+Both mobile apps are Capacitor shells around the Next.js web app, sharing a single `capacitor.config.ts`. The application ID is `club.plogg.app` for both platforms. Splash screens are provided for all screen densities and both light and dark modes.
 
-The `MainActivity.java` simply extends Capacitor's `BridgeActivity`, letting the web layer handle all application logic.
+- **iOS** — an Xcode project under `ios/App` that pulls in Capacitor via Swift Package Manager. `AppDelegate.swift` and the standard Capacitor bridge view controller host the web layer; native config lives in `Info.plist`.
+- **Android** — `MainActivity.java` simply extends Capacitor's `BridgeActivity`, letting the web layer handle all application logic, and it targets a modern Android SDK.
 
 ---
 

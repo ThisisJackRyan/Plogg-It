@@ -7,6 +7,7 @@
 ## Table of Contents
 
 - [About](#about)
+- [Demo](#demo)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
 - [Mobile (iOS & Android)](#mobile-ios--android)
@@ -19,6 +20,12 @@
 ## About
 
 Plogg Club is a community-driven map application that lets users drop pins on a map to report trash hotspots in their area and mark them as cleaned up. It is built as a Next.js web app with companion iOS and Android apps powered by Capacitor, making the same web experience available as a native mobile application.
+
+---
+
+## Demo
+
+Watch a walkthrough of Plogg-It on YouTube: [https://www.youtube.com/watch?v=6bB_Ijlc850](https://www.youtube.com/watch?v=6bB_Ijlc850)
 
 ---
 

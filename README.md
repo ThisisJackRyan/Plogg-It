@@ -25,7 +25,9 @@ Plogg Club is a community-driven map application that lets users drop pins on a 
 
 ## Demo
 
-Watch a walkthrough of Plogg-It on YouTube: [https://www.youtube.com/watch?v=6bB_Ijlc850](https://www.youtube.com/watch?v=6bB_Ijlc850)
+Watch a walkthrough of Plogg-It on YouTube:
+
+[![Plogg-It demo video](https://img.youtube.com/vi/6bB_Ijlc850/maxresdefault.jpg)](https://www.youtube.com/watch?v=6bB_Ijlc850)
 
 ---
 
